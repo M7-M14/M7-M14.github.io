@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的技术博客 - 首页</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            list-style: none;
+            text-decoration: none;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background-color: #2c3e50;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: #fff;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 0.8rem;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .main-nav a {
+            color: #fff;
+            transition: color 0.3s;
+        }
+
+        .main-nav a:hover {
+            color: #3498db;
+        }
+
+        .hamburger-btn {
+            display: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 70%;
+            height: 100vh;
+            background: #34495e;
+            padding: 4rem 2rem;
+            transition: right 0.3s;
+            z-index: 998;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-nav-list a {
+            color: #fff;
+            font-size: 1.2rem;
+        }
+        .profile {
+            padding: 4rem 0;
+            background: #f5f5f5;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+            animation: jump 2s ease-in-out infinite;
+        }
+
+        .profile-avatar:hover {
+            animation-play-state: paused;
+        }
+        @keyframes jump {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .profile-slogan {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .profile-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .profile-social a {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .profile-social a:hover {
+            color: #3498db;
+        }
+
+        .articles {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: #3498db;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .article-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .article-card-content {
+            padding: 1.5rem;
+        }
+
+        .article-title {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-desc {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .article-btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #3498db;
+            color: #fff;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .article-btn:hover {
+            background: #2980b9;
+        }
+
+        .tags {
+            padding: 4rem 0;
+            background: #f5f5f5;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .tag {
+            padding: 0.5rem 1.2rem;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            color: #333;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background: #3498db;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: #fff;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-info {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .footer-social a {
+            color: #ccc;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: #3498db;
+        }
+
+        .footer-copyright {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #999;
+        }
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none;
+            }
+            .hamburger-btn {
+                display: block;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-wrap">
+            <a href="b_f069dcc46ed7628c3dbd98b9815ec78e.jpg" class="logo">
+                <img src="b_f069dcc46ed7628c3dbd98b9815ec78e.jpg" alt="博客Logo">
+                <span class="logo-text">我</span>
+            </a>
+            <div class="main-nav">
+                <a href="index.html">首页</a>
+                <a href="博客列表页.html">文章列表</a>
+                <a href="关于我的.html">关于我</a>
+                <a href="作品.html">联系我</a>
+            </div>
+            <div class="hamburger-btn" id="hamburgerBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="close-btn" id="closeBtn">
+            <i class="fas fa-times"></i>
+        </div>
+        <div class="mobile-nav-list">
+            <a href="index.html">首页</a>
+            <a href="article-list.html">文章列表</a>
+            <a href="about.html">关于我</a>
+            <a href="contact.html">联系我</a>
+        </div>
+    </div>
+
+    <section class="profile">
+        <div class="container">
+            <img src="b_f069dcc46ed7628c3dbd98b9815ec78e.jpg" alt="个人头像" class="profile-avatar">
+            <h2 class="profile-slogan">不成熟的优化，是一切性能的根源</h2>
+            <p>一名专注于Web前端的开发者和游戏爱者</p>
+            <div class="profile-social">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-weibo"></i></a>
+                <a href="#"><i class="fab fa-weixin"></i></a>
+                <a href="#"><i class="fab fa-csdn"></i></a>
+            </div>
+        </div>
+    </section>
+    <section class="articles">
+        <div class="container">
+            <h2 class="section-title">精选文章</h2>
+            <div class="article-list">
+                <div class="article-card">
+                    <img src="b6d77de2d46047b3a4c39db6500e4df3.png" alt="文章封面">
+                    <div class="article-card-content">
+                        <h3 class="article-title">HTML5+CSS3新特性实战</h3>
+                        <p class="article-desc">详细讲解HTML5的语义化标签和CSS3的弹性布局、网格布局等新特性，结合实战案例让你快速掌握。</p>
+                        <div class="article-meta">
+                            <span>2026-01-05</span>
+                            <span>前端 / 基础</span>
+                        </div>
+                        <a href="https://www.oryoy.com/news/html5-xin-gong-neng-zhu-li-css3-she-ji-shi-zhan-jie-xi-yu-an-li-zhan-shi.html" class="article-btn">阅读更多</a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <img src="d8dad132459740b4964e3899409c46f7.jpg" alt="文章封面">
+                    <div class="article-card-content">
+                        <h3 class="article-title">无畏契约枪男</h3>
+                        <p class="article-desc">无畏契约枪男=决斗位核心，纯靠枪法吃饭，主打突破/收割，7大主流枪男全整理👇（强度适配2026最新版本）
+✅全是能单带Carry，对枪猛、上限高的狠角色
+                        </p>
+                        <div class="article-meta">
+                            <span>常用英雄</span>
+                            <span>芮娜 / Jitt</span>
+                        </div>
+                        <a href="https://tieba.baidu.com/p/9720885854" class="article-btn">阅读更多</a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <img src="wangzhe.jpg" alt="文章封面">
+                    <div class="article-card-content">
+                        <h3 class="article-title">王者荣耀巅峰赛</h3>
+                        <p class="article-desc">王者荣耀巅峰赛（2026S42最新版）✅
+ 
+核心：王者段位才能打，纯实力对局，无段位星，只算巅峰分，冲榜+涨英雄战力必打
+ 
+一、基础规则
+ 
+✅开启条件：当前赛季达到王者段位，初始分1200（新赛季新增分数继承，按上赛季末分继承）
+✅榜单：总榜回归（5路积分合一）+分路榜保留，新增全能榜；前1万=巅峰王者，前100拿巅峰路人王称号（加载页显示）
+✅BP规则：1800分以下常规禁4英雄；1800+用KPL顺序BP，双方互禁10英雄
+ 
+二、加分机制（分段不同差异大）
+ 
+▪1200-1500：赢加14-26分，输扣少，巅峰能量可额外加分（新手福利段）
+▪1500-2000：赢加15-24分，输赢扣分均衡，手法到位稳上分
+▪2000+：赢加13-18分，输扣多，容错率极低，拼意识大局观
+ 
+三、全分段冲分核心技巧
+ 
+▫1200-1800（新手/手法段）：无脑玩版本强势英雄，练对线+打团手法，少乱逛多发育，靠个人操作Carry
+▫1900-2100（节奏段）：个人节奏转团队节奏，打野控龙带线，中辅游走开节奏，射手转线保经济，别乱打无意义架
+▫2200+（意识段）：手法差距极小，恶补大局观（看比赛/学运营），拼阵容搭配+逆风翻盘能力
+ 
+四、版本关键改动（必看）
+ 
+1. 积分合一：5路巅峰分合并为总分，所有对局只加减总分，冲榜更公平
+2. 战力新规：战力=表现分×巅峰系数，拿国标需英雄达标上场次数，杜绝混系数
+3. 奖励升级：前100每月发实体周边（定制名牌/本命手办）
+ 
+五、上分避坑提醒
+ 
+❌别秒选乱选：优先补位，版本强势英雄优先级＞绝活
+❌别逆风投：低分段翻盘率极高，2000+再看局势取舍
+✅稳分技巧：多号轮换打，输一把换号，降低账号活跃度</p>
+                        <div class="article-meta">
+                            <span>擅长英雄</span>
+                            <span>鲁班大师 / 凯</span>
+                        </div>
+                        <a href="https://baike.baidu.com/item/%E5%B7%85%E5%B3%B0%E8%B5%9B/49816311" class="article-btn">阅读更多</a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <img src="R-C.png" alt="文章封面">
+                    <div class="article-card-content">
+                        <h3 class="article-title">三角洲行动实战指南</h3>
+                        <p class="article-desc">✅ 萌新秒上手，老手提胜率，涵盖干员/枪械/战术/避坑，适配最新版本
+ 
+一、 必选干员（分定位，不踩雷）
+ 
+✅突击刚枪位（枪男首选）
+ 
+1. 威龙：版本T0枪男，喷气背包突脸，C4破点，跳扔C4不减速（抢保险神技），切记别当降落伞用
+2. 骇爪：静步无声偷人，大招红线锁敌，先清杂兵再锁玩家，贴脸刚枪无解
+✅容错保命位（新手首选）
+3. 蜂医：保命天花板，G+X技能开治疗烟回血翻倍，无人机拉烟挡视野，残血必蹲烟
+4. 无名：开大蹭敌方buff，能抗能打，残局拉扯之王
+✅功能辅攻位
+5. 乌鲁鲁：速凝掩体架点，高难度局必备，守包/防冲脸无解
+6. 佐娅：加速拉满，配合突击手快攻，补伤害一流
+ 
+二、 枪械改装（性价比拉满，别贪橙武）
+ 
+🔥新手必改（低成本稳杀）
+▪突击枪：AKS74→加百列长枪管（加射程）+共振垂直握把（减30%后坐力），比无配件橙武强10倍
+▪冲锋枪：MP7→消音器+40发弹匣，贴脸腰射无敌
+▪狙：RCX-Spear→热成像瞄准镜+穿甲弹，远程架点必带
+💡核心铁律：改满基础枪＞裸装橙</p>
+                        <div class="article-meta">
+                            <span>常用英雄</span>
+                            <span>无名 / 威龙</span>
+                        </div>
+                        <a href="https://df.qq.com/main.shtml" class="article-btn">阅读更多</a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <img src="jianying.jpg" alt="文章封面">
+                    <div class="article-card-content">
+                        <h3 class="article-title">剪映</h3>
+                        <p class="article-desc">剪映（海外版CapCut）是字节跳动旗下免费全能剪辑工具，手机/电脑/网页多端通用，新手零门槛、老手能专业，抖音素材无缝同步，不管日常剪辑、自媒体创作都能用，全球超4.9亿用户在用✅
+ 
+一、 核心基础信息
+ 
+✅开发方：字节跳动（深圳市脸萌科技）
+✅支持设备：手机（安卓/iOS）、电脑（Win/Mac）、网页版，云草稿三端互通
+✅核心优势：免费无广、功能全、操作简单，新手易上手，专业功能能满足进阶需求
+ 
+二、 3大版本区别（按需选）
+ 
+✅手机版（大众首选）：便携易操作，自带涂鸦笔专属功能，适合日常vlog、短视频剪辑，支持一键剪同款、提词器拍摄
+✅电脑专业版（创作者首选）：支持多轨剪辑、4K高清导出，调色有色轮/示波器，关键帧可精准调节，导出速度快67%，适合中长视频、专业创作
+✅企业版（团队首选）：多人协同剪辑，可建专属素材库，逐帧标记审阅，适合团队批量做视频
+ 
+三、 必用核心功能（新手必学）
+ 
+✅基础剪辑：切割、变速（0.1-100倍）、倒放、转场，新手入门必操作
+✅智能工具：AI一键成片（传素材自动生成多风格视频）、智能字幕（自动识别人声/歌词）、图文成片（文字转视频）
+✅</p>
+                        <div class="article-meta">
+                            <span>2025-12-25</span>
+                            <span>前端 / React</span>
+                        </div>
+                        <a href="https://www.capcut.cn/" class="article-btn">阅读更多</a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <img src="qianduan.png" alt="文章封面">
+                    <div class="article-card-content">
+                        <h3 class="article-title">前端性能优化的10个实用技巧</h3>
+                        <p class="article-desc">分享前端性能优化的实战技巧，包括资源压缩、懒加载、缓存策略、代码分割等，让你的项目运行更流畅。</p>
+                        <div class="article-meta">
+                            <span>2025-12-20</span>
+                            <span>前端 / 性能</span>
+                        </div>
+                        <a href="https://cn.bing.com/search?q=%e5%89%8d%e7%ab%af%e6%80%a7%e8%83%bd%e4%bc%98%e5%8c%96%e4%bb%8e%e5%93%aa%e5%87%a0%e6%96%b9%e9%9d%a2%e5%85%a5%e6%89%8b&FORM=R5FD2" class="article-btn">阅读更多</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="tags">
+        <div class="container">
+            <h2 class="section-title">技能/兴趣标签</h2>
+            <div class="tag-cloud">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">上网</span>
+                <span class="tag">王者荣耀</span>
+                <span class="tag">台球</span>
+                <span class="tag">三角洲行动</span>
+                <span class="tag">小程序开发</span>
+                <span class="tag">乒乓球</span>
+                <span class="tag">剪辑</span>
+                <span class="tag">开源项目</span>
+                <span class="tag">技术博客</span>
+                <span class="tag">摄影</span>
+                <span class="tag">ps</span>
+                <span class="tag">网页项目开发</span>
+                <span class="tag">收留流浪猫</span>
+                <span class="tag">响应式网页设计</span>
+                <span class="tag">无畏契约1  2 突位</span>
+                <span class="tag">网页动效设计</span>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-info">
+                <p>备案号：18523809139</p>
+                <p>邮箱:2399847819@qq.com</p>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-weibo"></i></a>
+                <a href="#"><i class="fab fa-weixin"></i></a>
+                <a href="#"><i class="fab fa-csdn"></i></a>
+            </div>
+            <div class="footer-copyright">
+                © 2026 周渝 版权所有
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const closeBtn = document.getElementById('closeBtn');
+
+        hamburgerBtn.addEventListener('click', () => {
+            mobileNav.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+        });
+
+        document.querySelectorAll('.mobile-nav-list a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
